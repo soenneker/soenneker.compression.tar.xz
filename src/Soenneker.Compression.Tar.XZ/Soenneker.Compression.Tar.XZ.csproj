@@ -47,8 +47,8 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Compression.Tar" Version="11.0.143" />
-        <PackageReference Include="Soenneker.Compression.XZ" Version="11.0.172" />
-        <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.986" />
+        <PackageReference Include="Soenneker.Compression.XZ" Version="11.0.173" />
+        <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.987" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
