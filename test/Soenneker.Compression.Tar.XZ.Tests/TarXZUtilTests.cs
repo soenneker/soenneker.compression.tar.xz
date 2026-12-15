@@ -22,6 +22,8 @@ public sealed class TarXZUtilTests : HostedUnitTest
     }
 
     [LocalOnly]
+    [Test]
+    [Skip("Manual")]
     public async ValueTask DecompressAndExtract()
     {
         await _util.DecompressAndExtract(@"c:\7zip\7zip.tar.xz", @"c:\dest", null, true, System.Threading.CancellationToken.None);
