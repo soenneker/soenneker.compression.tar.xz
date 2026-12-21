@@ -43,7 +43,7 @@ public sealed class TarXZUtil : ITarXZUtil
         else
             await _directoryUtil.Create(decompressedFileDir!, true, cancellationToken).NoSync();
 
-        string outputFilePath = Path.Combine(decompressedFileDir!, Path.GetFileNameWithoutExtension(filePath));
+        string outputFilePath = Path.Join(decompressedFileDir.AsSpan(), Path.GetFileNameWithoutExtension(filePath.AsSpan()));
 
         try
         {
