@@ -15,6 +15,10 @@ namespace Soenneker.Compression.Tar.XZ;
 /// <inheritdoc cref="ITarXZUtil"/>
 public sealed class TarXZUtil : ITarXZUtil
 {
+    private static readonly Action<ILogger, string, string, Exception?> _logExtracting =
+        LoggerMessage.Define<string, string>(LogLevel.Debug, default,
+            "Decompressing and extracting tar.xz file: {FilePath} to {DestinationDir} ...");
+
     private readonly ITarUtil _tarUtil;
     private readonly IXZUtil _xzUtil;
     private readonly ILogger<TarXZUtil> _logger;
@@ -34,7 +38,7 @@ public sealed class TarXZUtil : ITarXZUtil
         CancellationToken cancellationToken = default)
     {
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Decompressing and extracting tar.xz file: {FilePath} to {DestinationDir} ...", filePath, destinationDir);
+            _logExtracting(_logger, filePath, destinationDir, null);
 
         bool ownsIntermediateDirectory = decompressedFileDir is null;
 
